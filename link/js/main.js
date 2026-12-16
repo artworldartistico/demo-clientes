@@ -1,14 +1,47 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- 1. Sticky Header ---
+    // --- 1. Sticky Header & Dynamic Layout Offsets ---
     const header = document.getElementById('main-header');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
+    const industryTabsBar = document.querySelector('.industry-tabs-bar');
+    const rootEl = document.documentElement;
+
+    const syncLayoutOffsets = () => {
+        if (header) {
+            const currentHeaderHeight = Math.ceil(header.getBoundingClientRect().height);
+            rootEl.style.setProperty('--header-height', `${currentHeaderHeight}px`);
+            if (!header.classList.contains('scrolled') || !rootEl.style.getPropertyValue('--header-initial-height')) {
+                rootEl.style.setProperty('--header-initial-height', `${currentHeaderHeight}px`);
+            }
         }
-    });
+        if (industryTabsBar) {
+            const tabsHeight = Math.ceil(industryTabsBar.getBoundingClientRect().height);
+            rootEl.style.setProperty('--tabs-bar-height', `${tabsHeight}px`);
+        }
+    };
+
+    const handleHeaderScroll = () => {
+        if (!header) return;
+        const wasScrolled = header.classList.contains('scrolled');
+        const shouldScroll = window.scrollY > 50;
+        if (shouldScroll !== wasScrolled) {
+            header.classList.toggle('scrolled', shouldScroll);
+            syncLayoutOffsets();
+        }
+    };
+
+    window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+    handleHeaderScroll();
+    syncLayoutOffsets();
+
+    if (typeof ResizeObserver !== 'undefined' && header) {
+        const headerResizeObserver = new ResizeObserver(() => {
+            syncLayoutOffsets();
+        });
+        headerResizeObserver.observe(header);
+        if (industryTabsBar) {
+            headerResizeObserver.observe(industryTabsBar);
+        }
+    }
 
     // --- 2. Count-Up Animation (Intersection Observer) ---
     const counters = document.querySelectorAll('.counter');
@@ -195,17 +228,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const mainNav = document.querySelector('.main-nav');
     const menuIcon = mobileMenuToggle ? mobileMenuToggle.querySelector('i') : null;
 
+    const closeMobileMenu = () => {
+        if (!mainNav) return;
+        mainNav.classList.remove('active');
+        if (mobileMenuToggle) {
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        }
+        if (menuIcon) {
+            menuIcon.classList.remove('ph-x');
+            menuIcon.classList.add('ph-list');
+        }
+    };
+
     if (mobileMenuToggle && mainNav) {
         mobileMenuToggle.addEventListener('click', () => {
-            mainNav.classList.toggle('active');
-            
+            const isOpen = mainNav.classList.toggle('active');
+            mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
             // Icon swap logic
-            if (mainNav.classList.contains('active')) {
-                menuIcon.classList.remove('ph-list');
-                menuIcon.classList.add('ph-x');
-            } else {
-                menuIcon.classList.remove('ph-x');
-                menuIcon.classList.add('ph-list');
+            if (menuIcon) {
+                if (isOpen) {
+                    menuIcon.classList.remove('ph-list');
+                    menuIcon.classList.add('ph-x');
+                } else {
+                    menuIcon.classList.remove('ph-x');
+                    menuIcon.classList.add('ph-list');
+                }
             }
         });
 
@@ -214,24 +262,82 @@ document.addEventListener('DOMContentLoaded', () => {
         allNavLinks.forEach(link => {
             link.addEventListener('click', () => {
                 if (window.innerWidth <= 768) {
-                    mainNav.classList.remove('active');
-                    if (menuIcon) {
-                        menuIcon.classList.remove('ph-x');
-                        menuIcon.classList.add('ph-list');
-                    }
+                    closeMobileMenu();
                 }
             });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768 && mainNav.classList.contains('active')) {
+                closeMobileMenu();
+            }
         });
     }
 
     // =====================================================
-    // --- 6. Industry Tabs Switcher ---
+    // --- 6. Industry Tabs Switcher & Mobile/Tablet Arrows ---
     // =====================================================
-    const industryTabsBar = document.querySelector('.industry-tabs-bar');
     if (!industryTabsBar) return; // Only run on industrias.html
 
+    const tabsScrollContainer = industryTabsBar.querySelector('.industry-tabs-scroll');
+    const prevArrowBtn = industryTabsBar.querySelector('.industry-tabs-arrow-prev');
+    const nextArrowBtn = industryTabsBar.querySelector('.industry-tabs-arrow-next');
     const tabBtns = document.querySelectorAll('.industry-tab-btn');
     const industryPanels = document.querySelectorAll('.industry-panel');
+
+    /**
+     * Dynamically enables/disables left (<) and right (>) scroll arrows
+     * based on horizontal scroll boundaries.
+     */
+    const updateArrowStates = () => {
+        if (!tabsScrollContainer || !prevArrowBtn || !nextArrowBtn) return;
+
+        const maxScrollLeft = tabsScrollContainer.scrollWidth - tabsScrollContainer.clientWidth;
+        const currentScroll = tabsScrollContainer.scrollLeft;
+        const tolerance = 2;
+
+        const hasOverflow = maxScrollLeft > tolerance;
+        industryTabsBar.classList.toggle('has-scroll', hasOverflow);
+
+        const canScrollLeft = hasOverflow && currentScroll > tolerance;
+        const canScrollRight = hasOverflow && currentScroll < (maxScrollLeft - tolerance);
+
+        prevArrowBtn.disabled = !canScrollLeft;
+        prevArrowBtn.classList.toggle('is-disabled', !canScrollLeft);
+        prevArrowBtn.setAttribute('aria-disabled', canScrollLeft ? 'false' : 'true');
+
+        nextArrowBtn.disabled = !canScrollRight;
+        nextArrowBtn.classList.toggle('is-disabled', !canScrollRight);
+        nextArrowBtn.setAttribute('aria-disabled', canScrollRight ? 'false' : 'true');
+    };
+
+    const getScrollStep = () => {
+        if (!tabsScrollContainer) return 200;
+        return Math.max(180, Math.round(tabsScrollContainer.clientWidth * 0.65));
+    };
+
+    if (prevArrowBtn && tabsScrollContainer) {
+        prevArrowBtn.addEventListener('click', () => {
+            tabsScrollContainer.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+        });
+    }
+
+    if (nextArrowBtn && tabsScrollContainer) {
+        nextArrowBtn.addEventListener('click', () => {
+            tabsScrollContainer.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+        });
+    }
+
+    if (tabsScrollContainer) {
+        let scrollRaf = null;
+        tabsScrollContainer.addEventListener('scroll', () => {
+            if (scrollRaf) return;
+            scrollRaf = requestAnimationFrame(() => {
+                updateArrowStates();
+                scrollRaf = null;
+            });
+        }, { passive: true });
+    }
 
     /**
      * Activates the tab and panel matching the given industryId.
@@ -259,16 +365,22 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Scroll active tab button into view (horizontal) within the bar
+        // Center active tab horizontally inside the scroll container only (no vertical jump)
         const activeBtn = industryTabsBar.querySelector(`.industry-tab-btn[data-industry-target="${industryId}"]`);
-        if (activeBtn) {
-            activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        if (activeBtn && tabsScrollContainer) {
+            const targetLeft = activeBtn.offsetLeft - (tabsScrollContainer.clientWidth / 2) + (activeBtn.offsetWidth / 2);
+            tabsScrollContainer.scrollTo({
+                left: Math.max(0, targetLeft),
+                behavior: 'smooth'
+            });
+            requestAnimationFrame(updateArrowStates);
+            setTimeout(updateArrowStates, 350);
         }
 
         // Optionally scroll to tabs bar top
         if (scrollTop) {
             const headerHeight = headerEl ? headerEl.offsetHeight : 80;
-            const barTop = industryTabsBar.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+            const barTop = industryTabsBar.getBoundingClientRect().top + window.pageYOffset - headerHeight;
             window.scrollTo({ top: barTop, behavior: 'smooth' });
         }
     };
@@ -277,6 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const target = btn.dataset.industryTarget;
+            if (!target) return;
             // Update URL hash without triggering a scroll
             history.pushState(null, '', `#${target}`);
             activateTab(target, false);
@@ -295,6 +408,20 @@ document.addEventListener('DOMContentLoaded', () => {
         activateTab(getHashTarget(), false);
     });
 
-    // Initial activation
+    window.addEventListener('resize', () => {
+        syncLayoutOffsets();
+        updateArrowStates();
+    });
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            syncLayoutOffsets();
+            updateArrowStates();
+        });
+    }
+
+    // Initial activation and layout sync
+    syncLayoutOffsets();
     activateTab(getHashTarget(), false);
+    updateArrowStates();
 });

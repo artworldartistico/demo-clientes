@@ -1833,6 +1833,31 @@ ul {
         border-right: none;
         padding: 6px 12px;
     }
+
+    /* Nosotros section — tablet & mobile overflow fix */
+    .about-section {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    .about-section .about-bg {
+        background-attachment: scroll;
+    }
+
+    .about-section .pillars-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 24px;
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 3rem;
+    }
+
+    .about-section .pillar-card {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+    }
 }
 
 @media (max-width: 992px) {
@@ -1919,6 +1944,65 @@ ul {
     .values-grid span {
         border-right: none;
         font-size: 0.85rem;
+    }
+
+    /* Nosotros section — mobile containment & spacing */
+    .about-section {
+        padding: 96px 0 60px;
+    }
+
+    .about-section .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 1.25rem;
+        box-sizing: border-box;
+    }
+
+    .about-section .section-title {
+        font-size: clamp(2rem, 7vw, 2.5rem);
+        overflow-wrap: break-word;
+    }
+
+    .about-section .section-subtitle {
+        font-size: 1rem;
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .about-section .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-bottom: 2.5rem;
+    }
+
+    .about-section .pillar-card {
+        padding: 28px 22px;
+    }
+
+    .about-section .pillar-number {
+        top: 16px;
+        right: 18px;
+        font-size: 1.65rem;
+    }
+
+    .about-section .values-strip {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    .about-section .values-grid {
+        padding: 0 1.25rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .about-section .values-grid span {
+        width: 100%;
+        max-width: 100%;
+        padding: 4px 0;
+        white-space: normal;
+        overflow-wrap: break-word;
     }
 
     .footer-grid {

@@ -19,7 +19,7 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 
-<body>
+<body class="has-industry-tabs">
     <!-- Header -->
     <header id="main-header">
         <div class="container">
@@ -38,7 +38,9 @@
                 </ul>
             </nav>
             <a href="index.html#contacto" class="btn btn-primary">Contacto</a>
-            <button class="mobile-menu-toggle"><i class="ph ph-list"></i></button>
+            <button type="button" class="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+                <i class="ph ph-list" aria-hidden="true"></i>
+            </button>
         </div>
     </header>
 
@@ -46,49 +48,69 @@
          TABS BAR DE INDUSTRIAS
          ===================================================== -->
     <nav class="industry-tabs-bar" aria-label="Industrias">
-        <div class="industry-tabs-inner">
+        <button type="button" class="industry-tabs-arrow industry-tabs-arrow-prev"
+            aria-label="Desplazar industrias a la izquierda" disabled>
+            <i class="ph ph-caret-left" aria-hidden="true"></i>
+        </button>
 
-            <button class="industry-tab-btn active" data-industry-target="electronica" aria-selected="true" role="tab">
-                <i class="ph ph-cpu"></i>
-                Electrónica y Tecnología
-            </button>
+        <div class="industry-tabs-scroll">
+            <div class="industry-tabs-inner" role="tablist" aria-label="Sectores industriales">
 
-            <button class="industry-tab-btn" data-industry-target="manufactura" aria-selected="false" role="tab">
-                <i class="ph ph-factory"></i>
-                Industria de Manufactura
-            </button>
+                <button type="button" id="tab-electronica" class="industry-tab-btn active"
+                    data-industry-target="electronica" aria-selected="true" role="tab">
+                    <i class="ph ph-cpu" aria-hidden="true"></i>
+                    <span>Electrónica y Tecnología</span>
+                </button>
 
-            <button class="industry-tab-btn" data-industry-target="pymes" aria-selected="false" role="tab">
-                <i class="ph ph-buildings"></i>
-                PYMES
-            </button>
+                <button type="button" id="tab-manufactura" class="industry-tab-btn"
+                    data-industry-target="manufactura" aria-selected="false" role="tab">
+                    <i class="ph ph-factory" aria-hidden="true"></i>
+                    <span>Industria de Manufactura</span>
+                </button>
 
-            <button class="industry-tab-btn" data-industry-target="retail" aria-selected="false" role="tab">
-                <i class="ph ph-shopping-cart"></i>
-                Retail e E-commerce
-            </button>
+                <button type="button" id="tab-pymes" class="industry-tab-btn"
+                    data-industry-target="pymes" aria-selected="false" role="tab">
+                    <i class="ph ph-buildings" aria-hidden="true"></i>
+                    <span>PYMES</span>
+                </button>
 
-            <button class="industry-tab-btn" data-industry-target="plasticos" aria-selected="false" role="tab">
-                <i class="ph ph-recycle"></i>
-                Plásticos y Empaques
-            </button>
+                <button type="button" id="tab-retail" class="industry-tab-btn"
+                    data-industry-target="retail" aria-selected="false" role="tab">
+                    <i class="ph ph-shopping-cart" aria-hidden="true"></i>
+                    <span>Retail e E-commerce</span>
+                </button>
 
-            <button class="industry-tab-btn" data-industry-target="ferreteria" aria-selected="false" role="tab">
-                <i class="ph ph-wrench"></i>
-                Ferretería y Mat. de Construcción
-            </button>
+                <button type="button" id="tab-plasticos" class="industry-tab-btn"
+                    data-industry-target="plasticos" aria-selected="false" role="tab">
+                    <i class="ph ph-recycle" aria-hidden="true"></i>
+                    <span>Plásticos y Empaques</span>
+                </button>
 
-            <button class="industry-tab-btn" data-industry-target="salud" aria-selected="false" role="tab">
-                <i class="ph ph-heartbeat"></i>
-                Hospitales y Centros de Salud
-            </button>
+                <button type="button" id="tab-ferreteria" class="industry-tab-btn"
+                    data-industry-target="ferreteria" aria-selected="false" role="tab">
+                    <i class="ph ph-wrench" aria-hidden="true"></i>
+                    <span>Ferretería y Mat. de Construcción</span>
+                </button>
 
-            <button class="industry-tab-btn" data-industry-target="alimentos" aria-selected="false" role="tab">
-                <i class="ph ph-bottle"></i>
-                Alimentos y Bebidas
-            </button>
+                <button type="button" id="tab-salud" class="industry-tab-btn"
+                    data-industry-target="salud" aria-selected="false" role="tab">
+                    <i class="ph ph-heartbeat" aria-hidden="true"></i>
+                    <span>Hospitales y Centros de Salud</span>
+                </button>
 
+                <button type="button" id="tab-alimentos" class="industry-tab-btn"
+                    data-industry-target="alimentos" aria-selected="false" role="tab">
+                    <i class="ph ph-bottle" aria-hidden="true"></i>
+                    <span>Alimentos y Bebidas</span>
+                </button>
+
+            </div>
         </div>
+
+        <button type="button" class="industry-tabs-arrow industry-tabs-arrow-next"
+            aria-label="Desplazar industrias a la derecha">
+            <i class="ph ph-caret-right" aria-hidden="true"></i>
+        </button>
     </nav>
 
     <!-- =====================================================

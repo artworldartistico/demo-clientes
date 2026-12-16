@@ -573,39 +573,159 @@ ul {
 
 /* Placeholders for solution images */
 .bg-img-1 {
-    background-image: url('https://artworldartistico.github.io/demo-clientes/link/img/soluciones/shuttle-systems.png');
+    background-image: url('/img/soluciones/shuttle-systems.png');
 }
 
 .bg-img-2 {
-    background-image: url('https://artworldartistico.github.io/demo-clientes/link/img/industrias/sistemas-asrs-mini-load.jpg');
+    background-image: url('/img/soluciones/miniload.png');
 }
 
 .bg-img-3 {
-    background-image: url('https://artworldartistico.github.io/demo-clientes/link/img/soluciones/pallet-ASRS.png');
+    background-image: url('/img/soluciones/pallet-ASRS.png');
 }
 
 .bg-img-4 {
-    background-image: url('https://artworldartistico.github.io/demo-clientes/link/img/soluciones/integracion-completa.png');
+    background-image: url('/img/soluciones/integracion-completa.png');
 }
 
 .bg-img-5 {
-    background-image: url('https://artworldartistico.github.io/demo-clientes/link/img/industrias/picking-de-alta-precision.jpg');
+    background-image: url('/img/soluciones/control-inteligente.png');
 }
 
 .bg-img-6 {
-    background-image: url('https://artworldartistico.github.io/demo-clientes/link/img/industrias/WMS-WCS-MES.jpg');
+    background-image: url('/img/soluciones/digital-twin.png');
 }
 
 .bg-img-7 {
-    background-image: url('https://artworldartistico.github.io/demo-clientes/link/img/industrias/sorter-y-transportadores.jpg');
+    background-image: url('/img/soluciones/sorter.jpeg');
 }
 
 .bg-img-8 {
-    background-image: url('https://artworldartistico.github.io/demo-clientes/link/img/soluciones/mini-sorter.jpeg');
+    background-image: url('/img/soluciones/mini-sorter.jpeg');
 }
 
 .bg-img-9 {
-    background-image: url('https://artworldartistico.github.io/demo-clientes/link/img/industrias/AGV-AMR.jpg');
+    background-image: url('/img/soluciones/AGV-AMR.png');
+}
+
+.bg-img-10 {
+    background-image: url('/img/industrias/sistemas-asrs-mini-load.jpg');
+}
+
+.bg-img-11 {
+    background-image: url('/img/industrias/sorter-y-transportadores.jpg');
+}
+
+.bg-img-12 {
+    background-image: url('/img/industrias/AGV-AMR.jpg');
+}
+
+.bg-img-13 {
+    background-image: url('/img/industrias/picking-de-alta-precision.jpg');
+}
+
+.bg-img-14 {
+    background-image: url('/img/industrias/WMS-WCS-MES.jpg');
+}
+
+.bg-img-15 {
+    background-image: url('/img/soluciones/shuttle-systems.png');
+}
+
+.bg-img-16 {
+    background-image: url('/img/industrias/sorter.jpeg');
+}
+
+.bg-img-17 {
+    background-image: url('/img/industrias/AGV-AMR-2.jpeg');
+}
+
+.bg-img-18 {
+    background-image: url('/img/industrias/kitting-y-secuenciacion.jpeg');
+}
+
+.bg-img-19 {
+    background-image: url('/img/industrias/sistemas-asrs-compactos.jpeg');
+}
+
+.bg-img-20 {
+    background-image: url('/img/industrias/ACV-AMR.jpeg');
+}
+
+.bg-img-21 {
+    background-image: url('/img/industrias/WMS-WCS.jpeg');
+}
+
+.bg-img-22 {
+    background-image: url('/img/industrias/sorter-retail-ecommerce.jpeg');
+}
+
+.bg-img-23 {
+    background-image: url('/img/industrias/AGV-AMR-retail-ecommerece.jpeg');
+}
+
+.bg-img-24 {
+    background-image: url('/img/industrias/estaciones-de-picking.jpeg');
+}
+
+.bg-img-25 {
+    background-image: url('/img/soluciones/pallet-ASRS.jpeg');
+}
+
+.bg-img-26 {
+    background-image: url('/img/industrias/sorter-y-transportadores-plasticos.jpeg');
+}
+
+.bg-img-27 {
+    background-image: url('/img/industrias/integracion-con-produccion.jpeg');
+}
+
+.bg-img-28 {
+    background-image: url('/img/industrias/AGV-AMR-plasticos.jpeg');
+}
+
+.bg-img-29 {
+    background-image: url('/img/industrias/WMS-WCS-MES-plasticos.jpeg');
+}
+
+.bg-img-30 {
+    background-image: url('/img/industrias/AGV-AMR-ferreteria.jpeg');
+}
+
+.bg-img-31 {
+    background-image: url('/img/industrias/picking-multinivel.jpeg');
+}
+
+.bg-img-32 {
+    background-image: url('/img/industrias/sistemas-asrs-hospitales.jpeg');
+}
+
+.bg-img-33 {
+    background-image: url('/img/industrias/AGV-AMR-hospitales.jpeg');
+}
+
+.bg-img-34 {
+    background-image: url('/img/industrias/soluciones-especializadas.jpeg');
+}
+
+.bg-img-35 {
+    background-image: url('/img/industrias/WMS-WCS-hospitales.jpeg');
+}
+
+.bg-img-36 {
+    background-image: url('/img/industrias/sistemas-ASRS-alimentos.jpeg');
+}
+
+.bg-img-37 {
+    background-image: url('/img/industrias/sorter-alimentos.jpeg');
+}
+
+.bg-img-38 {
+    background-image: url('/img/industrias/AGV-AMR-alimentos.jpeg');
+}
+
+.bg-img-39 {
+    background-image: url('/img/industrias/WMS-WCS-alimentos.jpeg');
 }
 
 .card-content {
